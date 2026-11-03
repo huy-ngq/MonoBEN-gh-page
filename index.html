@@ -48,10 +48,47 @@
   .cb-interp { background:#C8E1FF; padding:1px 5px; }
   .cb-out { background:#FFE1C8; padding:1px 5px; }
   .legend-note { font-size:14px; }
+  .qual-intro { text-align:center; max-width:800px; margin:0 auto 14px; }
+  #qualitative { scroll-margin-top:80px; }
+  .qual-legend { display:flex; justify-content:center; flex-wrap:wrap; gap:20px; margin:12px 0 24px; font-size:14px; }
+  .qual-key { display:inline-block; width:24px; height:3px; margin-right:7px; vertical-align:middle; }
+  .qual-card { border:1px solid var(--rule); border-radius:10px; padding:16px; margin:0 0 22px; background:#fff; }
+  .qual-card h3 { font-size:15px; font-weight:600; margin:0 0 12px; color:var(--muted); }
+  .qual-case { font-size:14px; color:#444; margin:-4px 0 14px; }
+  .qual-panels { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:16px 12px; align-items:start; }
+  .qual-panels figure { margin:0; min-width:0; }
+  .qual-panels figcaption { font-size:13px; font-weight:600; text-align:center; margin:0 0 7px; }
+  .qual-panels img { display:block; width:100%; height:auto; border-radius:4px; }
+  .image-zoom { display:block; width:100%; padding:0; background:transparent; border:1px solid #eee; border-radius:5px; overflow:hidden; cursor:zoom-in; }
+  .image-zoom:focus-visible { outline:3px solid #1479e8; outline-offset:3px; }
+  .qual-bev { grid-column:1 / -1; width:100%; }
+  .qual-ben { color:#1479e8; }
+  .qual-ia { color:#e53935; }
+  .qual-tip { color:var(--muted); font-size:13px; text-align:center; margin-top:8px; }
+  .image-viewer { inset:0; margin:0; padding:16px 24px; width:100vw; height:100vh; height:100dvh; max-width:none; max-height:none; border:0; background:#080808; color:#fff; }
+  .image-viewer[open] { display:flex; flex-direction:column; gap:12px; }
+  .image-viewer::backdrop { background:#080808; }
+  .viewer-toolbar { display:flex; align-items:center; justify-content:space-between; flex:none; gap:16px; }
+  .viewer-count { color:#ccc; font-size:14px; }
+  .image-viewer button { width:44px; height:44px; border:1px solid #666; border-radius:6px; background:#202020; color:#fff; font-size:28px; line-height:1; cursor:pointer; flex:none; }
+  .image-viewer button:hover { background:#383838; }
+  .image-viewer button:focus-visible { outline:3px solid #79b7ff; outline-offset:3px; }
+  .viewer-stage { display:flex; align-items:center; justify-content:center; flex:1; min-height:0; overflow:hidden; }
+  .viewer-stage img { display:block; width:auto; height:auto; max-width:100%; max-height:100%; object-fit:contain; }
+  .viewer-controls { display:grid; grid-template-columns:44px minmax(0,1fr) 44px; align-items:center; gap:16px; flex:none; }
+  .viewer-caption { margin:0; color:#eee; font-size:14px; text-align:center; }
+  @media (max-width:600px) {
+    .image-viewer { padding:12px; }
+    #qualitative { scroll-margin-top:145px; }
+    .qual-panels { grid-template-columns:minmax(0,1fr); gap:18px; }
+    .qual-card { padding:12px; }
+    .qual-bev { grid-column:auto; }
+  }
   .sw { display:inline-block; width:14px; height:10px; vertical-align:baseline; border:1px solid #555; }
   footer { border-top:1px solid var(--rule); margin-top:30px; padding:18px 0 40px; font-size:13px; color:var(--muted); text-align:center; }
   @media (max-width:700px){ header.hero h1{font-size:25px;} }
 </style>
+<script src="static/js/image-viewer.js" defer></script>
 </head>
 <body>
 <div class="nav"><div class="nav-inner">
@@ -62,6 +99,7 @@
     <a href="#pipeline">Pipeline</a>
     <a href="#generalization">Generalization</a>
     <a href="#kitti">Standard KITTI</a>
+    <a href="#qualitative">Qualitative</a>
     <a href="#analytic">Analytic</a>
   </nav>
 </div></div>
@@ -159,6 +197,137 @@
     <p class="just">MonoBEN acts as a <strong>geometry-aware regularizer</strong>: exposure to continuously shifting intrinsics deters overfitting to KITTI-specific pixel-to-metric mappings. It improves on its base detector MonoCoP in <strong>10 of 12</strong> metrics, gaining <strong>+1.06 / +0.31 / +0.31</strong> AP<sub>3D</sub> on Test Easy / Mod. / Hard and <strong>+0.27 to +0.92</strong> AP<sub>BEV</sub> across BEV categories. Versus MonoIA it matches validation accuracy (24.20 vs. 24.40 Moderate AP<sub>3D</sub>) while trailing 0.87&ndash;1.29 AP<sub>3D</sub> on Test &mdash; a deliberate trade of fixed-camera peak for continuous cross-focal generalization with no offline language dependency, at <strong>42.37 M parameters and 71.77 GFLOPs</strong> (parity, no added overhead).</p>
   </section>
 
+  <section id="qualitative" aria-labelledby="qualitative-title">
+    <h2 class="sec" id="qualitative-title">Qualitative Results</h2>
+    <p class="qual-intro">Selected car-only KITTI validation scenes highlighting orientation, 3D extent, missed detections and depth differences. The two methods use the same input image; all displayed predictions use the same confidence threshold.</p>
+    <div class="qual-legend" aria-label="Bounding box colors">
+      <span><span class="qual-key" style="background:#19a34a" aria-hidden="true"></span>Ground truth</span>
+      <span><span class="qual-key" style="background:#1479e8" aria-hidden="true"></span>MonoBEN</span>
+      <span><span class="qual-key" style="background:#e53935" aria-hidden="true"></span>MonoIA</span>
+    </div>
+    <p class="qual-tip">Click any panel to view it full-screen. Use the arrows to compare images and Esc to close. BEV detail panels include the reference car and its associated predictions from both methods.</p>
+    <article class="qual-card" aria-labelledby="sample-004430">
+      <h3 id="sample-004430">Sample 01 &middot; KITTI 004430</h3>
+      <p class="qual-case">Focus: Foreground hatchback orientation.</p>
+      <div class="qual-panels">
+        <figure>
+          <figcaption class="qual-ben">MonoBEN + ground truth</figcaption>
+          <button type="button" class="image-zoom" data-image-src="static/images/qualitative/004430_monoben.webp" data-image-caption="KITTI 004430 &middot; MonoBEN + ground truth" aria-haspopup="dialog" aria-label="View MonoBEN + ground truth for KITTI 004430 full-screen">
+            <img src="static/images/qualitative/004430_monoben.webp" width="1280" height="384" alt="KITTI 004430: MonoBEN + ground truth projected 3D car boxes" loading="lazy" decoding="async">
+          </button>
+        </figure>
+        <figure>
+          <figcaption class="qual-ia">MonoIA + ground truth</figcaption>
+          <button type="button" class="image-zoom" data-image-src="static/images/qualitative/004430_monoia.webp" data-image-caption="KITTI 004430 &middot; MonoIA + ground truth" aria-haspopup="dialog" aria-label="View MonoIA + ground truth for KITTI 004430 full-screen">
+            <img src="static/images/qualitative/004430_monoia.webp" width="1280" height="384" alt="KITTI 004430: MonoIA + ground truth projected 3D car boxes" loading="lazy" decoding="async">
+          </button>
+        </figure>
+        <figure class="qual-bev">
+          <figcaption>Shared BEV + detail</figcaption>
+          <button type="button" class="image-zoom" data-image-src="static/images/qualitative/004430_bev.png" data-image-caption="KITTI 004430 &middot; Shared BEV + detail" aria-haspopup="dialog" aria-label="View Shared BEV + detail for KITTI 004430 full-screen">
+            <img src="static/images/qualitative/004430_bev.png" width="1805" height="630" alt="KITTI 004430: GT in green, MonoBEN in blue, MonoIA in red in bird’s-eye view with a reference-car detail panel" loading="lazy" decoding="async">
+          </button>
+        </figure>
+      </div>
+    </article>
+    <article class="qual-card" aria-labelledby="sample-003231">
+      <h3 id="sample-003231">Sample 02 &middot; KITTI 003231</h3>
+      <p class="qual-case">Focus: 3D extent of the closest right-hand vehicle.</p>
+      <div class="qual-panels">
+        <figure>
+          <figcaption class="qual-ben">MonoBEN + ground truth</figcaption>
+          <button type="button" class="image-zoom" data-image-src="static/images/qualitative/003231_monoben.webp" data-image-caption="KITTI 003231 &middot; MonoBEN + ground truth" aria-haspopup="dialog" aria-label="View MonoBEN + ground truth for KITTI 003231 full-screen">
+            <img src="static/images/qualitative/003231_monoben.webp" width="1280" height="384" alt="KITTI 003231: MonoBEN + ground truth projected 3D car boxes" loading="lazy" decoding="async">
+          </button>
+        </figure>
+        <figure>
+          <figcaption class="qual-ia">MonoIA + ground truth</figcaption>
+          <button type="button" class="image-zoom" data-image-src="static/images/qualitative/003231_monoia.webp" data-image-caption="KITTI 003231 &middot; MonoIA + ground truth" aria-haspopup="dialog" aria-label="View MonoIA + ground truth for KITTI 003231 full-screen">
+            <img src="static/images/qualitative/003231_monoia.webp" width="1280" height="384" alt="KITTI 003231: MonoIA + ground truth projected 3D car boxes" loading="lazy" decoding="async">
+          </button>
+        </figure>
+        <figure class="qual-bev">
+          <figcaption>Shared BEV + detail</figcaption>
+          <button type="button" class="image-zoom" data-image-src="static/images/qualitative/003231_bev.png" data-image-caption="KITTI 003231 &middot; Shared BEV + detail" aria-haspopup="dialog" aria-label="View Shared BEV + detail for KITTI 003231 full-screen">
+            <img src="static/images/qualitative/003231_bev.png" width="1822" height="630" alt="KITTI 003231: GT in green, MonoBEN in blue, MonoIA in red in bird’s-eye view with a reference-car detail panel" loading="lazy" decoding="async">
+          </button>
+        </figure>
+      </div>
+    </article>
+    <article class="qual-card" aria-labelledby="sample-001237">
+      <h3 id="sample-001237">Sample 03 &middot; KITTI 001237</h3>
+      <p class="qual-case">Focus: Detection of the close car on the right.</p>
+      <div class="qual-panels">
+        <figure>
+          <figcaption class="qual-ben">MonoBEN + ground truth</figcaption>
+          <button type="button" class="image-zoom" data-image-src="static/images/qualitative/001237_monoben.webp" data-image-caption="KITTI 001237 &middot; MonoBEN + ground truth" aria-haspopup="dialog" aria-label="View MonoBEN + ground truth for KITTI 001237 full-screen">
+            <img src="static/images/qualitative/001237_monoben.webp" width="1280" height="384" alt="KITTI 001237: MonoBEN + ground truth projected 3D car boxes" loading="lazy" decoding="async">
+          </button>
+        </figure>
+        <figure>
+          <figcaption class="qual-ia">MonoIA + ground truth</figcaption>
+          <button type="button" class="image-zoom" data-image-src="static/images/qualitative/001237_monoia.webp" data-image-caption="KITTI 001237 &middot; MonoIA + ground truth" aria-haspopup="dialog" aria-label="View MonoIA + ground truth for KITTI 001237 full-screen">
+            <img src="static/images/qualitative/001237_monoia.webp" width="1280" height="384" alt="KITTI 001237: MonoIA + ground truth projected 3D car boxes" loading="lazy" decoding="async">
+          </button>
+        </figure>
+        <figure class="qual-bev">
+          <figcaption>Shared BEV + detail</figcaption>
+          <button type="button" class="image-zoom" data-image-src="static/images/qualitative/001237_bev.png" data-image-caption="KITTI 001237 &middot; Shared BEV + detail" aria-haspopup="dialog" aria-label="View Shared BEV + detail for KITTI 001237 full-screen">
+            <img src="static/images/qualitative/001237_bev.png" width="1805" height="630" alt="KITTI 001237: GT in green, MonoBEN in blue, MonoIA in red in bird’s-eye view with a reference-car detail panel" loading="lazy" decoding="async">
+          </button>
+        </figure>
+      </div>
+    </article>
+    <article class="qual-card" aria-labelledby="sample-003712">
+      <h3 id="sample-003712">Sample 04 &middot; KITTI 003712</h3>
+      <p class="qual-case">Focus: Orientation of the side-on parked car.</p>
+      <div class="qual-panels">
+        <figure>
+          <figcaption class="qual-ben">MonoBEN + ground truth</figcaption>
+          <button type="button" class="image-zoom" data-image-src="static/images/qualitative/003712_monoben.webp" data-image-caption="KITTI 003712 &middot; MonoBEN + ground truth" aria-haspopup="dialog" aria-label="View MonoBEN + ground truth for KITTI 003712 full-screen">
+            <img src="static/images/qualitative/003712_monoben.webp" width="1280" height="384" alt="KITTI 003712: MonoBEN + ground truth projected 3D car boxes" loading="lazy" decoding="async">
+          </button>
+        </figure>
+        <figure>
+          <figcaption class="qual-ia">MonoIA + ground truth</figcaption>
+          <button type="button" class="image-zoom" data-image-src="static/images/qualitative/003712_monoia.webp" data-image-caption="KITTI 003712 &middot; MonoIA + ground truth" aria-haspopup="dialog" aria-label="View MonoIA + ground truth for KITTI 003712 full-screen">
+            <img src="static/images/qualitative/003712_monoia.webp" width="1280" height="384" alt="KITTI 003712: MonoIA + ground truth projected 3D car boxes" loading="lazy" decoding="async">
+          </button>
+        </figure>
+        <figure class="qual-bev">
+          <figcaption>Shared BEV + detail</figcaption>
+          <button type="button" class="image-zoom" data-image-src="static/images/qualitative/003712_bev.png" data-image-caption="KITTI 003712 &middot; Shared BEV + detail" aria-haspopup="dialog" aria-label="View Shared BEV + detail for KITTI 003712 full-screen">
+            <img src="static/images/qualitative/003712_bev.png" width="1795" height="630" alt="KITTI 003712: GT in green, MonoBEN in blue, MonoIA in red in bird’s-eye view with a reference-car detail panel" loading="lazy" decoding="async">
+          </button>
+        </figure>
+      </div>
+    </article>
+    <article class="qual-card" aria-labelledby="sample-002043">
+      <h3 id="sample-002043">Sample 05 &middot; KITTI 002043</h3>
+      <p class="qual-case">Focus: Depth alignment of the car beside the hedge.</p>
+      <div class="qual-panels">
+        <figure>
+          <figcaption class="qual-ben">MonoBEN + ground truth</figcaption>
+          <button type="button" class="image-zoom" data-image-src="static/images/qualitative/002043_monoben.webp" data-image-caption="KITTI 002043 &middot; MonoBEN + ground truth" aria-haspopup="dialog" aria-label="View MonoBEN + ground truth for KITTI 002043 full-screen">
+            <img src="static/images/qualitative/002043_monoben.webp" width="1280" height="384" alt="KITTI 002043: MonoBEN + ground truth projected 3D car boxes" loading="lazy" decoding="async">
+          </button>
+        </figure>
+        <figure>
+          <figcaption class="qual-ia">MonoIA + ground truth</figcaption>
+          <button type="button" class="image-zoom" data-image-src="static/images/qualitative/002043_monoia.webp" data-image-caption="KITTI 002043 &middot; MonoIA + ground truth" aria-haspopup="dialog" aria-label="View MonoIA + ground truth for KITTI 002043 full-screen">
+            <img src="static/images/qualitative/002043_monoia.webp" width="1280" height="384" alt="KITTI 002043: MonoIA + ground truth projected 3D car boxes" loading="lazy" decoding="async">
+          </button>
+        </figure>
+        <figure class="qual-bev">
+          <figcaption>Shared BEV + detail</figcaption>
+          <button type="button" class="image-zoom" data-image-src="static/images/qualitative/002043_bev.png" data-image-caption="KITTI 002043 &middot; Shared BEV + detail" aria-haspopup="dialog" aria-label="View Shared BEV + detail for KITTI 002043 full-screen">
+            <img src="static/images/qualitative/002043_bev.png" width="1810" height="630" alt="KITTI 002043: GT in green, MonoBEN in blue, MonoIA in red in bird’s-eye view with a reference-car detail panel" loading="lazy" decoding="async">
+          </button>
+        </figure>
+      </div>
+    </article>
+  </section>
+
   <section id="analytic">
     <h2 class="sec">Analytic</h2>
     <h3 style="text-align:center">Separation of the learned intrinsic embeddings</h3>
@@ -168,6 +337,9 @@
     <div class="fig"><img src="static/images/focal_manifold.png" alt="PCA and t-SNE projections of learned MonoBEN intrinsic embeddings"></div>
     <p class="caption"><em>Learned MonoBEN intrinsic embeddings sampled densely from 700 to 1300 px, via PCA (left) and t-SNE (right). Both reveal a strictly smooth, monotonic 1D manifold &mdash; qualitative confirmation that the numeric encoder preserves continuous geometric variation without the fragmented clusters of discrete semantic embeddings.</em></p>
   </section>
+  <footer>
+    This website is adapted from <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>, licensed under a <a href="http://creativecommons.org/licenses/by-sa/4.0/" rel="license">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
+  </footer>
 </div>
 </body>
 </html>

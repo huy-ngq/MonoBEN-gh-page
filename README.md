@@ -20,6 +20,7 @@ The page is implemented in [`index.html`](index.html) and deployed directly via 
 - Overall Pipeline
 - Generalization on Synthetic Intrinsics
 - Standard KITTI Results
+- Qualitative Results: five selected car-only scenes, projected 3D boxes and shared BEV
 - Analytic
 
 Accepted at **RIVF 2026**.
@@ -34,3 +35,6 @@ MPLCONFIGDIR=/tmp/monoben-matplotlib python static/tabels/render_assets.py
 ```
 
 When changing table data, also update the accessible HTML tables in `index.html`.
+
+Click a qualitative image to open the full-screen viewer in the same page.
+Use the arrows to compare panels and Escape or the close button to return.
