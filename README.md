@@ -23,7 +23,11 @@ The page is implemented in [`index.html`](index.html) and deployed directly via 
 - Qualitative Results: five selected car-only scenes, projected 3D boxes and shared BEV
 - Analytic
 
-Accepted at **RIVF 2026**.
+Accepted at **IEEE-RIVF 2026 ORAL**.
+
+Oral presentation slides are published at
+[`static/slides/MonoBEN_RIVF2026_slides.pdf`](static/slides/MonoBEN_RIVF2026_slides.pdf)
+and linked from the hero section of `index.html`.
 
 The vector tables are generated from `static/tabels/focal_gen.tex` and
 `static/tabels/kitti_main_result.tex`. Desktop, tablet, and mobile versions use

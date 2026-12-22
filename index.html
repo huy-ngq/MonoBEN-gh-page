@@ -33,7 +33,19 @@
   .table-figure img { display:block; margin:0 auto; height:auto; }
   .table-medium, .table-small { display:none !important; }
   .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0; }
-  .venue { margin:18px 0 8px; font-size:22px; font-weight:700; color:#0b57d0; }
+  .venue { margin:16px 0 14px; font-size:22px; font-weight:700; color:#0b57d0; }
+  .venue-oral { color:#d32f2f; }
+  .hero-links { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:12px; margin:0 0 8px; }
+  .hero-btn { position:relative; display:inline-flex; align-items:center; gap:7px; padding:8px 18px; border-radius:999px; font-family:inherit; font-size:15px; font-weight:600; line-height:1.2; text-decoration:none; transition:background-color .15s ease, border-color .15s ease, color .15s ease; }
+  .hero-btn svg { flex:none; }
+  .hero-btn:focus-visible { outline:3px solid #1479e8; outline-offset:3px; }
+  .hero-btn-primary { background:#1a1a1a; color:#fff; border:1px solid #1a1a1a; }
+  .hero-btn-primary:hover { background:#0b57d0; border-color:#0b57d0; }
+  .hero-btn-soon { background:#f5f5f5; color:#555; border:1px solid #d8d8d8; cursor:not-allowed; }
+  .hero-btn-soon:hover, .hero-btn-soon:focus { background:#ececec; border-color:#c6c6c6; color:#333; }
+  .hero-btn-soon::after { content:attr(data-tooltip); position:absolute; left:50%; bottom:calc(100% + 9px); transform:translateX(-50%) translateY(4px); background:#1a1a1a; color:#fff; font-size:12px; font-weight:500; white-space:nowrap; padding:5px 10px; border-radius:6px; opacity:0; pointer-events:none; transition:opacity .15s ease, transform .15s ease; box-shadow:0 4px 12px rgba(0,0,0,.15); z-index:20; }
+  .hero-btn-soon::before { content:""; position:absolute; left:50%; bottom:calc(100% + 4px); transform:translateX(-50%) translateY(4px); border:5px solid transparent; border-top-color:#1a1a1a; opacity:0; pointer-events:none; transition:opacity .15s ease, transform .15s ease; z-index:20; }
+  .hero-btn-soon:hover::after, .hero-btn-soon:focus::after, .hero-btn-soon:hover::before, .hero-btn-soon:focus::before { opacity:1; transform:translateX(-50%) translateY(0); }
   @media (max-width:1119px) {
     .table-wide { display:none !important; }
     .table-medium { display:block !important; }
@@ -118,7 +130,18 @@
       Ho Chi Minh City, Vietnam<br>
       <sup>*</sup>Corresponding author
     </div>
-    <div class="venue">Accepted at RIVF 2026</div>
+    <div class="venue">IEEE-RIVF 2026 <span class="venue-oral">ORAL</span></div>
+    <div class="hero-links">
+      <!-- Replace this button with <a class="hero-btn hero-btn-primary" href="PUBLISHER_URL" target="_blank" rel="noopener"> once published -->
+      <button type="button" class="hero-btn hero-btn-soon" aria-disabled="true" aria-label="Paper (Coming soon)" data-tooltip="Coming soon">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <span>Paper</span>
+      </button>
+      <a class="hero-btn hero-btn-primary" href="static/slides/MonoBEN_RIVF2026_slides.pdf" target="_blank" rel="noopener">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        <span>Slides</span>
+      </a>
+    </div>
   </header>
 
   <section id="chart" aria-labelledby="chart-title">

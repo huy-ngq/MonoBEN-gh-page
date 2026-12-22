@@ -1,6 +1,9 @@
 # Unpublished paper source -- never publish these to the public repo
 RIVF26_HuyDai/
+RIVF26_HuyDai.zip
+docs/
 *.pdf
+!static/slides/MonoBEN_RIVF2026_slides.pdf
 
 # OS noise
 .DS_Store
